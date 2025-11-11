@@ -1,0 +1,27 @@
+//java commands
+javac ss.java
+javac -h . ss.java
+java -Djava.library.path=. ss
+
+//c commands
+gcc -shared -fPIC -o libss1.so -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" ss.c
+
+
+
+for windows:-
+
+
+# 1. Go to the folder
+cd ~/JNI_Practical
+
+# 2. Set the Java path for this session
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+
+# 3. Compile Java and create the .h header file
+javac -h . ArithmeticJNI.java
+
+# 4. Compile C code into a shared library (.so file)
+gcc -fPIC -I${JAVA_HOME}/include -I${JAVA_HOME}/include/linux -shared -o libArithmeticLib.so ArithmeticLib.c
+
+# 5. Run the Java program, telling it where to find the library
+java -Djava.library.path=. ArithmeticJNI
